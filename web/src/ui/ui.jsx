@@ -1,4 +1,4 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
+import { Component, createContext, useCallback, useContext, useEffect, useRef, useState } from 'react';
 
 // ---- トースト通知 ----
 const ToastCtx = createContext(null);
@@ -228,4 +228,29 @@ export function copyText(text) {
   document.execCommand('copy');
   ta.remove();
   return Promise.resolve();
+}
+
+/** 画面の描画中に予期しないエラーが起きた場合に、白紙ではなく案内を表示する */
+export class ErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+  componentDidUpdate(prev) {
+    if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null });
+  }
+  render() {
+    if (!this.state.error) return this.props.children;
+    return (
+      <div className="pad">
+        <div className="error-box">
+          <span>⚠ 画面の表示中にエラーが発生しました：{String(this.state.error.message || this.state.error)}。入力途中の内容はブラウザに一時保存されています。</span>
+          <button className="btn btn-sm" onClick={() => window.location.reload()}>再読み込み</button>
+        </div>
+      </div>
+    );
+  }
 }

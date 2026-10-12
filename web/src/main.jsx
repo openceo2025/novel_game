@@ -3,7 +3,7 @@ import { AuthCtx, useAuth } from './authContext.js';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { api } from './api.js';
-import { ToastProvider, ConfirmProvider, Spinner } from './ui/ui.jsx';
+import { ToastProvider, ConfirmProvider, Spinner, ErrorBoundary } from './ui/ui.jsx';
 import { LoginPage, RegisterPage, InvitePage } from './pages/Auth.jsx';
 import HomePage from './pages/Home.jsx';
 import './styles.css';
@@ -80,6 +80,7 @@ function App() {
 createRoot(document.getElementById('root')).render(
   <StrictMode>
     <BrowserRouter>
+      <ErrorBoundary>
       <ToastProvider>
         <ConfirmProvider>
           <AuthProvider>
@@ -87,6 +88,7 @@ createRoot(document.getElementById('root')).render(
           </AuthProvider>
         </ConfirmProvider>
       </ToastProvider>
+      </ErrorBoundary>
     </BrowserRouter>
   </StrictMode>,
 );

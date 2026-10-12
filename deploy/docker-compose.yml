@@ -1,0 +1,25 @@
+# VPS 1台で HTTPS 公開する構成例（Caddy が Let's Encrypt 証明書を自動取得）
+# 使い方: deploy/Caddyfile のドメインを書き換え、`docker compose -f deploy/docker-compose.yml up -d --build`
+services:
+  app:
+    build: ..
+    restart: unless-stopped
+    env_file: ../.env
+    environment:
+      NODE_ENV: production
+      SECURE_COOKIES: "true"
+      TRUST_PROXY: "true"
+    volumes:
+      - app-data:/data
+      - app-backups:/backups
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+volumes:
+  app-data:
+  app-backups:
+  caddy-data:

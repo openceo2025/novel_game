@@ -11,6 +11,7 @@
     "start": "node --env-file-if-exists=.env server/index.js",
     "backup": "node --env-file-if-exists=.env server/scripts/backup.js",
     "restore": "node --env-file-if-exists=.env server/scripts/restore.js",
+    "reset-password": "node --env-file-if-exists=.env server/scripts/reset-password.js",
     "test": "node --test --test-concurrency=1 test/*.test.js"
   },
   "engines": {

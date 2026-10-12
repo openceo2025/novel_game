@@ -87,7 +87,10 @@ function GraphInner() {
     if (!items) return;
     setNodes((prev) => {
       const pos = new Map(prev.map((n) => [n.id, n.position]));
+      const measured = new Map(prev.map((n) => [n.id, n.measured]));
       return items.map((s) => ({
+        // 計測済みのサイズを引き継ぎ、データ更新のたびに接続線が消えないようにする
+        ...(measured.get(s.id) ? { measured: measured.get(s.id) } : {}),
         id: s.id,
         type: 'scene',
         position: pos.get(s.id) && pending.current.has(`pos:${s.id}`) ? pos.get(s.id) : { x: s.x, y: s.y },

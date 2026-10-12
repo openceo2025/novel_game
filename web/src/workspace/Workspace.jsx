@@ -2,7 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } fro
 import { Link, NavLink, Route, Routes, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { ProjectCtx, STATUS_LABEL, useProject } from './context.js';
-import { Spinner, ErrorBox, useToast } from '../ui/ui.jsx';
+import { Spinner, ErrorBox, ErrorBoundary, useToast } from '../ui/ui.jsx';
 import { AccountMenu } from '../pages/Home.jsx';
 import Sidebar from './Sidebar.jsx';
 import Player from '../game/Player.jsx';
@@ -147,6 +147,7 @@ export default function Workspace() {
             <Sidebar />
           </aside>
           <main className="ws-main">
+            <ErrorBoundary resetKey={loc.pathname}>
             <Suspense fallback={<Spinner />}>
               <Routes>
                 <Route index element={<Overview />} />
@@ -168,6 +169,7 @@ export default function Workspace() {
                 <Route path="*" element={<div className="pad">ページが見つかりません</div>} />
               </Routes>
             </Suspense>
+            </ErrorBoundary>
           </main>
         </div>
         <nav className="ws-tabs" aria-label="表示切り替え">

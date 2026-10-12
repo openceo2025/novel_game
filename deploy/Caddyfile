@@ -1,0 +1,8 @@
+# novel.example.com を自分のドメインに置き換えてください（DNS の A レコードをサーバーのIPに向けておく）
+novel.example.com {
+	encode gzip
+	request_body {
+		max_size 520MB
+	}
+	reverse_proxy app:3000
+}
