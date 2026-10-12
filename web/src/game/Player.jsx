@@ -390,7 +390,10 @@ function SaveLoadOverlay({ game, mode, kind, canSave, onSave, onLoad, onSwitch, 
   const pid = game.project.id;
   const [saves, setSaves] = useState(() => loadSaves(mode, pid));
   const [confirmSlot, setConfirmSlot] = useState(null);
+  const [ioError, setIoError] = useState(null);
   const fileRef = useRef(null);
+  // 単体HTML版（アーティファクト等）ではファイルのダウンロードができないため書き出しを出さない
+  const canExport = !window.__NGS_STANDALONE__;
   const refresh = () => setSaves(loadSaves(mode, pid));
   const slots = [...(kind === 'load' ? ['auto', 'quick'] : []), ...Array.from({ length: SAVE_SLOTS }, (_, i) => String(i + 1))];
   const label = (s) => (s === 'auto' ? 'オート' : s === 'quick' ? 'クイック' : `No.${s}`);
@@ -416,9 +419,10 @@ function SaveLoadOverlay({ game, mode, kind, canSave, onSave, onLoad, onSwitch, 
       const j = JSON.parse(await file.text());
       if (j.format !== 'ngs-saves' || j.projectId !== pid) throw new Error('この作品のセーブデータではありません');
       localStorage.setItem(saveStoreKey(mode, pid), JSON.stringify({ ...loadSaves(mode, pid), ...j.saves }));
+      setIoError(null);
       refresh();
     } catch (e) {
-      alert(`読み込めませんでした: ${e.message}`);
+      setIoError(`読み込めませんでした: ${e.message}`);
     }
   };
 
@@ -452,12 +456,13 @@ function SaveLoadOverlay({ game, mode, kind, canSave, onSave, onLoad, onSwitch, 
         </div>
         <div className="pl-save-note">
           セーブデータはこのブラウザ内（localStorage）に保存され、ブラウザを閉じても残ります。別の端末・別のブラウザとは共有されず、ブラウザのサイトデータを削除すると消えます。
-          端末を移る場合は「書き出し」したファイルを移動先で「読み込み」してください。
+          {canExport && '端末を移る場合は「書き出し」したファイルを移動先で「読み込み」してください。'}
           <div className="pl-save-tools">
-            <button onClick={exportSaves}>セーブデータを書き出し</button>
+            {canExport && <button onClick={exportSaves}>セーブデータを書き出し</button>}
             <button onClick={() => fileRef.current.click()}>読み込み</button>
             <input ref={fileRef} type="file" accept="application/json,.json" hidden onChange={(e) => e.target.files[0] && importSaves(e.target.files[0])} />
           </div>
+          {ioError && <div className="pl-io-error">⚠ {ioError}</div>}
         </div>
         {confirmSlot && (
           <div className="pl-dialog pl-dialog-float">

@@ -4,7 +4,10 @@
     {
       "name": "novel-game-studio",
       "runtimeExecutable": "node",
-      "runtimeArgs": ["--env-file-if-exists=.env", "server/index.js"],
+      "runtimeArgs": [
+        "--env-file-if-exists=.env",
+        "server/index.js"
+      ],
       "port": 3000,
       "autoPort": true
     }

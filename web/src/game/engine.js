@@ -249,7 +249,7 @@ export function writeSave(mode, projectId, slot, game, state) {
 export function deleteSave(mode, projectId, slot) {
   const all = loadSaves(mode, projectId);
   delete all[slot];
-  localStorage.setItem(saveStoreKey(mode, projectId), JSON.stringify(all));
+  try { localStorage.setItem(saveStoreKey(mode, projectId), JSON.stringify(all)); } catch {}
 }
 
 /** セーブデータから状態を復元。シーンが無くなっていればエラー */

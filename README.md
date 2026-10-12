@@ -161,6 +161,19 @@ Docker を使わない場合は、`npm ci && npm run build && npm start` をサ�
 
 公開したゲームの URL は `https://<ドメイン>/play/<公開ID>` になり、PC・スマホのブラウザでそのまま遊べます。
 
+### 単体HTML版の書き出し（サーバーなしで配布）
+公開中のゲームを、画像・音声を埋め込んだ1つのHTMLファイルとして書き出せます（静的ホスティングや配布用）。
+
+```bash
+npm run build:standalone
+```
+
+```bash
+npm run export-standalone -- <作品ID> game.html
+```
+
+単体版ではセーブデータの「書き出し」ボタンは表示されません（読み込みは可能）。
+
 ---
 
 ## 9. バックアップと復元

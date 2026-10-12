@@ -4,3 +4,4 @@ backups/
 web/dist/
 .env
 *.log
+web/dist-standalone/

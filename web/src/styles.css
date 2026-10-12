@@ -638,3 +638,4 @@ input[type=color] { width: 36px; height: 28px; border: 1px solid var(--line); bo
   .topbar { gap: 6px; padding: 0 8px; }
   .search { max-width: none; width: 100%; }
 }
+.pl-io-error { color: #ffa8a8; margin-top: 6px; }
