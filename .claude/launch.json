@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "novel-game-studio",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--env-file-if-exists=.env", "server/index.js"],
+      "port": 3000,
+      "autoPort": true
+    }
+  ]
+}
